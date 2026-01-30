@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card mt-5 shadow bg-light">
+        <div class="card-body p-4">
+          <h1 class="card-title mb-4"><%= flat.new_record? ? "Add a New Flat" : "Edit the Flat" %></h1>
+          <%= simple_form_for(flat) do |f| %>
+            <%= f.input :name %>
+            <%= f.input :address %>
+            <%= f.input :description %>
+            <%= f.input :number_of_guests, input_html: { min: 1, max: 6 } %>
+            <%= f.input :price_per_night %>
+            <%= f.input :img_url, label: "Photo URL", as: :url, placeholder: "https://example.com/image.jpg", hint: "Enter a valid image URL" %>
+
+            <div class="d-flex gap-2">
+              <%= f.submit flat.new_record? ? "Create Flat" : "Edit Flat", class: "btn btn-primary" %>
+              <%= link_to "Cancel", root_path, class: "btn btn-danger" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="container">
+  <h1 class=<%= @search_result ? "mt-5" : "my-5" %>>All our Flats (<%= @flats.count %>)</h1>
+  <% if @search_result %>
+    <p class="mb-5"><%= @search_result %></p>
+  <% end %>
+
+  <div class="row">
+  <% @flats.each do |flat| %>
+    <div class="col-4 mb-3">
+      <div class="card h-100 shadow">
+        <%= image_tag flat.img_url, alt: flat.name, class: "card-img-top" %>
+        <div class="card-body">
+          <h4 class="card-title"><%= flat.name %></h4>
+          <h6 class="card-subtitle text-body-secondary"><%= flat.address %></h6>
+          <div class="d-flex gap-4 mt-3">
+            <p class="mb-0"><i class="fa-solid fa-users"></i> <%= flat.number_of_guests %></p>
+            <p class="mb-0"><i class="fa-solid fa-euro-sign"></i> <%= flat.price_per_night %></p>
+          </div>
+        </div>
+
+
+        <div class="card-footer">
+          <%= link_to "More Info", flat_path(flat), class: "card-link text-decoration-none" %>
+          <%= link_to "Edit", edit_flat_path(flat), class: "card-link text-decoration-none text-warning"  %>
+          <%= link_to "Remove", flat_path(flat),
+              data: {turbo_method: :delete, turbo_confirm: "Are you sure?"},
+              class: "card-link text-decoration-none text-danger"
+          %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  </div>
+</div>

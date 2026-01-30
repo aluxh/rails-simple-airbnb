@@ -7,4 +7,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  resources :flats, only: [:show, :new, :create, :edit, :update, :destroy]
+
+  root "flats#index"
 end
